@@ -1,7 +1,7 @@
 {
   "name": "my-agent",
   "version": "1.0.0",
-  "description": "Local AI Agent",
+  "description": "Simple local CLI AI agent with multiple free no-auth MCP servers (Microsoft Learn & DeepWiki)",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
