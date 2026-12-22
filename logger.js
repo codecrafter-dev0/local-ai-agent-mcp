@@ -2,15 +2,20 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const LOG_FILE = process.env.LOG_FILE || path.join(process.cwd(), 'agent.log');
+let fileWriteWarned = false;
 
-function getTime() {
-  return new Date().toISOString().split('T')[1].replace('Z', '');
+function getTimestamp() {
+  return new Date().toISOString().replace('T', ' ').replace('Z', '');
 }
 
 function writeToFile(line) {
   try {
     fs.appendFileSync(LOG_FILE, `${line}\n`, 'utf8');
-  } catch {
+  } catch (err) {
+    if (!fileWriteWarned) {
+      fileWriteWarned = true;
+      console.warn(`⚠️ [WARN] Could not write to log file (${LOG_FILE}): ${err.message}`);
+    }
   }
 }
 
@@ -31,7 +36,7 @@ function formatArgs(args) {
 }
 
 function emit(consoleFn, prefix, ...args) {
-  const timestamp = getTime();
+  const timestamp = getTimestamp();
   const formatted = formatArgs(args);
   consoleFn(`${prefix} [${timestamp}]`, ...formatted);
   writeToFile(`${prefix} [${timestamp}] ${formatted.join(' ')}`);
